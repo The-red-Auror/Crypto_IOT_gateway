@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+cryptography
+websockets
+psycopg2-binary
+pydantic
+pycryptodome
+python-dotenv

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure IoT Gateway Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #334155;
+        }
+
+        th {
+            background: #1e293b;
+        }
+
+        tr:nth-child(even) {
+            background: #1e293b;
+        }
+
+        .attack {
+            background: #7f1d1d !important;
+            color: white;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #2563eb;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔐 Secure IoT Gateway Dashboard</h1>
+    <button onclick="loadData()">Refresh Data</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sensor</th>
+                <th>Anomaly Score</th>
+                <th>Attack Detected</th>
+            </tr>
+        </thead>
+        <tbody id="dataBody"></tbody>
+    </table>
+
+<script>
+
+async function loadData() {
+    const response = await fetch("http://127.0.0.1:8000/data");
+    const data = await response.json();
+
+    const tableBody = document.getElementById("dataBody");
+    tableBody.innerHTML = "";
+
+    data.forEach(item => {
+        const row = document.createElement("tr");
+
+        if (item.attack_detected === true) {
+            row.classList.add("attack");
+        }
+
+        row.innerHTML = `
+            <td>${item.sensor}</td>
+            <td>${item.anomaly_score}</td>
+            <td>${item.attack_detected}</td>
+        `;
+
+        tableBody.appendChild(row);
+    });
+}
+
+loadData();
+setInterval(loadData, 5000);
+
+</script>
+
+</body>
+</html>
